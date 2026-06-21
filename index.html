@@ -147,10 +147,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Micr
     </div>
     <div class="btm-bar">
       <button id="btn-prev" onclick="prevQ()">上一题</button>
-      <div>
+      <span>
         <button id="btn-view" class="btn-view" onclick="viewAns()">查看答案</button>
         <button id="btn-submit" class="btn-danger" onclick="submitExam()">提交考试</button>
-      </div>
+      </span>
       <button id="btn-next" onclick="nextQ()">下一题</button>
     </div>
   </main>
@@ -201,11 +201,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Micr
     var singles = window.BANK.filter(function(q) { return q.type === '单选题'; });
     var multis = window.BANK.filter(function(q) { return q.type === '不定项选择题'; });
 
-    window.Q = window.shuffle(
-      window.shuffle(judges).slice(0, 20)
+    window.Q = window.shuffle(judges).slice(0, 20)
         .concat(window.shuffle(singles).slice(0, 70))
-        .concat(window.shuffle(multis).slice(0, 10))
-    );
+        .concat(window.shuffle(multis).slice(0, 10));
 
     window.ANS = {};
     window.VIEWED = {};
@@ -268,7 +266,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Micr
     tag.textContent = tn + '题';
     tag.className = 'q-tag ' + (isMulti ? 'multi' : (q.type === '判断题' ? 'judge' : 'single'));
 
-    document.getElementById('q-title').textContent = q.title;
+    // Strip original question number prefix like "1. " or "21. "
+    var title = q.title.replace(/^\d+\.\s*/, '');
+    document.getElementById('q-title').textContent = title;
 
     var optsEl = document.getElementById('q-opts');
     optsEl.innerHTML = '';
